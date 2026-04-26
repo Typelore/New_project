@@ -1,6 +1,11 @@
 <?php
 require __DIR__ . '/bootstrap.php';
 
+// Ensure session is active before setting login state
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
 $error = null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['email'], $_POST['password'])) {
